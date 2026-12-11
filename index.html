@@ -24,12 +24,22 @@
       <p class="sub">The complete game reference, made easier to use on iPhone.</p>
       <div class="quick-grid">
         <button class="quick-card" data-open="database"><span class="symbol">⌕</span><b>Explore database</b><small>Pokémon, trainers, items and more</small></button>
-        <button class="quick-card" data-open="database"><span class="symbol">▤</span><b>Wild encounters</b><small>Find Pokémon by location</small></button>
+        <button class="quick-card" data-open="map"><span class="symbol">⌖</span><b>Unova map</b><small>Highlight Pokémon locations</small></button>
         <button class="quick-card" data-open="database"><span class="symbol">✦</span><b>Legendaries</b><small>Special Pokémon information</small></button>
         <button class="quick-card" data-open="database"><span class="symbol">▣</span><b>Items & TMs</b><small>Browse useful game resources</small></button>
       </div>
       <div class="notice"><span class="dot"></span><div><b>Live game database</b><small>Information loads from the original Boundless Black 2 docs website.</small></div></div>
     </section>
+    <section class="finder" id="finder">
+      <div class="section-heading"><div><p class="eyebrow">WILD ENCOUNTERS</p><h2>Pokémon & area finder</h2></div><span class="live">161 AREAS</span></div>
+      <div class="finder-intro">
+        <p>Search for a Pokémon to see where it appears, or search for a route or area to see which Pokémon you can catch there. The encounter guide includes methods, levels and encounter rates.</p>
+        <a class="open-search" href="https://boundlessblack2.net/locations" target="_blank" rel="noopener">Open full-screen search ↗</a>
+      </div>
+      <div class="finder-frame"><iframe id="locations" title="Search Boundless Black 2 Pokémon encounters by Pokémon or area" src="https://boundlessblack2.net/locations" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <p class="finder-footnote">Search data is provided by the Boundless Black 2 Locations guide and is cross-checked against the creator's documentation.</p>
+    </section>
+<section class="unova-map-section" id="map"><div class="section-heading"><div><p class="eyebrow">REGION EXPLORER</p><h2>Unova encounter map</h2></div><span class="live">MAP</span></div><div class="map-search-card"><label for="map-pokemon">Find a Pokémon on the map</label><div class="map-search-row"><span>⌕</span><input id="map-pokemon" type="search" placeholder="Try Riolu, Eevee, Basculin…" autocomplete="off"><button id="clear-map-search" type="button" aria-label="Clear search">×</button></div><p class="map-help">Search a Pokémon to highlight the Unova areas where it is listed in the indexed encounter sample.</p></div><div class="unova-map-frame"><div class="map-topline"><span>UNOVA · BLACK 2 / WHITE 2</span><span id="map-match-count">All mapped areas</span></div><div class="map-canvas" id="unova-map" role="img" aria-label="Schematic Unova map with selectable encounter locations"><svg class="region-art" viewBox="0 0 360 500" aria-hidden="true"><defs><linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#15344c"/><stop offset="1" stop-color="#0b2238"/></linearGradient><linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#64845e"/><stop offset="1" stop-color="#344f48"/></linearGradient></defs><rect width="360" height="500" fill="url(#sea)"/><path d="M38 442 L18 390 36 348 23 312 52 280 38 236 66 203 56 165 88 136 83 94 115 58 149 27 188 19 216 43 255 37 291 64 305 105 337 131 326 171 345 207 326 242 338 279 307 309 314 349 282 373 278 418 237 443 196 462 152 449 112 473 75 462Z" fill="url(#land)" stroke="#9bb58a" stroke-width="3"/><path d="M95 75 Q140 102 120 150 T137 224 Q170 260 145 302 T162 395" fill="none" stroke="#a4c8cf" stroke-width="7" opacity=".55"/><path d="M53 390 Q105 365 152 330 T242 278 Q275 250 310 210 M80 430 Q130 390 160 350 T215 280 T275 210 T300 120 M120 130 Q170 150 225 140 T300 165" fill="none" stroke="#d6c48b" stroke-width="4" stroke-dasharray="8 6" opacity=".85"/><text x="180" y="18" text-anchor="middle" fill="#d6e6ed" font-size="9" letter-spacing="3">UNOVA</text><text x="15" y="488" fill="#8caec0" font-size="8">SCHEMATIC REGION VIEW</text></svg><div class="map-markers" id="map-markers"></div></div><div class="map-legend"><span><i class="legend-dot"></i> Area with matching Pokémon</span><span><i class="legend-dot muted"></i> Other indexed area</span></div></div><div class="map-results" id="map-results"><div class="map-empty">Search a Pokémon above to see matching locations.</div></div><p class="finder-footnote">This is a schematic, not a precise in-game navigation map. Bundled encounter index currently covers the early Unova locations listed here; use the complete live guide for all locations.</p><a class="open-search map-source-link" href="https://boundlessblack2.net/locations" target="_blank" rel="noopener">Open complete live encounter database ↗</a></section>
     <section class="database" id="database">
       <div class="section-heading"><div><p class="eyebrow">REFERENCE</p><h2>Game database</h2></div><span class="live">LIVE</span></div>
       <div class="frame-wrap"><iframe id="docs" title="Boundless Black 2 documentation" src="https://magickappy.github.io/boundless-black-2/docs/" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
@@ -37,8 +47,9 @@
   </main>
   <nav class="tabbar" aria-label="Main navigation">
     <button class="tab active" data-tab="home"><span>⌂</span><small>Home</small></button>
-    <button class="tab" data-tab="database"><span>⌕</span><small>Database</small></button>
-    <button class="tab" id="open-original"><span>↗</span><small>Open site</small></button>
+    <button class="tab" data-tab="map"><span>⌖</span><small>Map</small></button>
+    <button class="tab" data-tab="database"><span>▤</span><small>Database</small></button>
+    <button class="tab" id="open-original"><span>↗</span><small>Docs</small></button>
   </nav>
   <script src="app.js"></script>
 </body>

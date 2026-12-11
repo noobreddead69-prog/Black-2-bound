@@ -16,5 +16,9 @@ This is a lightweight, installable iPhone-style home screen for the existing Bou
 
 ## Notes
 - The app shell and its styling are cacheable. The game database still needs an internet connection and is served by the original website.
-- Because the database is hosted on a different domain, this wrapper cannot restyle the inside of the original page or control its internal navigation. The database remains fully interactive as provided by its publisher.
+- The original docs and encounter finder are hosted on different domains, so their internal pages retain their own styling and controls. If the finder does not display inside the app, tap **Open full-screen search** to use it directly in Safari.
 - This is a PWA, not an App Store native app.
+
+
+## Unova map
+The Map tab includes a schematic Unova map with highlighted early-game encounter areas. The bundled sample is partial; use the linked live encounter guide for complete coverage.
