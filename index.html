@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Boundless B2">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Boundless Black 2</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="mark">B2</div><div><strong>BOUNDLESS</strong><small>BLACK 2 COMPANION</small></div></div>
+    <button class="icon-button" id="reload" aria-label="Reload database">↻</button>
+  </header>
+  <main>
+    <section class="welcome" id="home">
+      <p class="eyebrow">YOUR UNOVA ADVENTURE COMPANION</p>
+      <h1>Boundless<br><span>Black 2</span></h1>
+      <p class="sub">The complete game reference, made easier to use on iPhone.</p>
+      <div class="quick-grid">
+        <button class="quick-card" data-open="database"><span class="symbol">⌕</span><b>Explore database</b><small>Pokémon, trainers, items and more</small></button>
+        <button class="quick-card" data-open="database"><span class="symbol">▤</span><b>Wild encounters</b><small>Find Pokémon by location</small></button>
+        <button class="quick-card" data-open="database"><span class="symbol">✦</span><b>Legendaries</b><small>Special Pokémon information</small></button>
+        <button class="quick-card" data-open="database"><span class="symbol">▣</span><b>Items & TMs</b><small>Browse useful game resources</small></button>
+      </div>
+      <div class="notice"><span class="dot"></span><div><b>Live game database</b><small>Information loads from the original Boundless Black 2 docs website.</small></div></div>
+    </section>
+    <section class="database" id="database">
+      <div class="section-heading"><div><p class="eyebrow">REFERENCE</p><h2>Game database</h2></div><span class="live">LIVE</span></div>
+      <div class="frame-wrap"><iframe id="docs" title="Boundless Black 2 documentation" src="https://magickappy.github.io/boundless-black-2/docs/" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    </section>
+  </main>
+  <nav class="tabbar" aria-label="Main navigation">
+    <button class="tab active" data-tab="home"><span>⌂</span><small>Home</small></button>
+    <button class="tab" data-tab="database"><span>⌕</span><small>Database</small></button>
+    <button class="tab" id="open-original"><span>↗</span><small>Open site</small></button>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>
